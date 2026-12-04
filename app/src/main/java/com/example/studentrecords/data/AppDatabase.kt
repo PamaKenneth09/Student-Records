@@ -26,6 +26,7 @@ abstract class AppDatabase : RoomDatabase() {
                 .addCallback(object : RoomDatabase.Callback() {
                     override fun onCreate(db: SupportSQLiteDatabase) {
                         super.onCreate(db)
+                        // Seed initial 5 sample students on database creation
                         CoroutineScope(Dispatchers.IO).launch {
                             val dao = getInstance(context).studentDao()
                             dao.insert(Student(name = "Alice Smith", course = "BSIT", yearLevel = 1))
