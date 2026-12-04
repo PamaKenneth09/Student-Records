@@ -9,6 +9,9 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 
+/**
+ * Shared ViewModel managing state and Room database interactions across screens.
+ */
 class StudentViewModel(application: Application) : AndroidViewModel(application) {
     private val dao = AppDatabase.getInstance(application).studentDao()
 
